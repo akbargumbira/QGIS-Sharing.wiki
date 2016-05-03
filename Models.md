@@ -31,7 +31,6 @@ description | TextField | The description of the resource
 rating | AnonymousRatingField | Using django rating app
 created_on | DateTimeFIeld | Date and time the resource is uploaded
 is_approved | BooleanField | Whether the resource  is approved/not
-is_private | BooleanField | Default to False. If user sets this true, it won’t be displayed and available for other users.
 
 #### Symbol
 This model inherits Resource abstract model.
