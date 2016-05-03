@@ -8,12 +8,14 @@ Notes:
 * Author row will be added after user uploads their first resource (symbol/style/svg). So, for every user, the first time they upload a resource, they will not be trusted and their resources will need to be approved by admin.
 
 #### Category 
+Category will be hierarchical using django-mptt module (https://github.com/django-mptt/django-mptt)
 Field Name | Type | Description
 ------------ | ------------- | --------------
 name | CharField | The name of a category (e.g Transportation, Health, Military, etc)
+parent | TreeForeignKey | The parent of the category
 
 Notes:
-* Every resource has one category. Category table could only be managed by admin.
+* Resource can have many categories. Category hierarchy could only be managed by admin.
 
 #### Resource
 This is an abstract model.
@@ -22,7 +24,7 @@ Field Name | Type | Description
 ------------ | ------------- | --------------
 name | CharField | The name of the resource
 author | ForeignKey to Author | The author of the resource
-category | ForeignKey to Category | The category of the resource
+categories | TreeManyToManyField to Category | The categories of the resource
 tags | TaggableManager | Tags specified by the author. Using django tag app
 description | TextField | The description of the resource
 rating | AnonymousRatingField | Using django rating app
