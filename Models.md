@@ -9,6 +9,7 @@ Notes:
 
 #### Category 
 Category will be hierarchical using django-mptt module (https://github.com/django-mptt/django-mptt)
+
 Field Name | Type | Description
 ------------ | ------------- | --------------
 name | CharField | The name of a category (e.g Transportation, Health, Military, etc)
